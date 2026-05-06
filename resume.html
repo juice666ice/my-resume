@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时菁嵘 - 个人简历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-color: #1e293b;
+            --light-text: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .resume {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact-info a:hover {
+            opacity: 0.8;
+        }
+
+        .section {
+            padding: 30px 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .basic-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 10px;
+        }
+
+        .info-item strong {
+            color: var(--secondary-color);
+            min-width: 80px;
+        }
+
+        .education {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .education h4 {
+            color: var(--text-color);
+        }
+
+        .education span {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        .education p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .skill-category h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .project-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-header h4 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .project-date {
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .project-desc ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .project-desc li {
+            margin-bottom: 8px;
+        }
+
+        .project-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 14px;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .project-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--light-text);
+            font-size: 0.95rem;
+        }
+
+        .experience-list li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .self-eval {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .self-eval p {
+            color: var(--light-text);
+            line-height: 1.8;
+        }
+
+        .footer {
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #93c5fd;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .project-tech {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="resume">
+            <div class="header">
+                <h1>时菁嵘</h1>
+                <p>求职意向：全栈开发工程师 / AI应用开发工程师 / 前端开发工程师</p>
+                <div class="contact-info">
+                    <span>📱 18624359310</span>
+                    <span>📧 <a href="mailto:2475264895@qq.com">2475264895@qq.com</a></span>
+                    <span>👩 女 | 21岁</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">教育背景</div>
+                <div class="education">
+                    <div class="education-header">
+                        <h4>大连东软信息学院 | 计算机科学与技术专业 | 本科</h4>
+                        <span>2021.09 - 2025.06</span>
+                    </div>
+                    <p><strong>核心课程：</strong>数据结构、Java/Python/C语言、数据库、计算机网络、OpenHarmony开发、互联网应用开发技术、高级网页设计、Web架构</p>
+                    <p><strong>GPA：</strong>3.6/4.0，专业排名前15%</p>
+                    <p><strong>荣誉：</strong>校级二等奖学金（2022-2023）、三等奖学金（2023-2024）、优秀学生干部、创新创业先进个人</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">专业技能</div>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>前端</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML5/CSS3</span>
+                            <span class="skill-tag">JavaScript/TypeScript</span>
+                            <span class="skill-tag">Vue3 + Pinia</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">ElementPlus/Vant</span>
+                            <span class="skill-tag">Uniapp</span>
+                            <span class="skill-tag">Nuxt</span>
+                            <span class="skill-tag">Electron</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>数据可视化</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">ECharts</span>
+                            <span class="skill-tag">DataV</span>
+                            <span class="skill-tag">G6</span>
+                            <span class="skill-tag">D3.js</span>
+                            <span class="skill-tag">Three.js</span>
+                            <span class="skill-tag">Mermaid</span>
+                            <span class="skill-tag">SVG/Canvas</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>后端与数据库</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Spring Boot</span>
+                            <span class="skill-tag">Koa2/Express</span>
+                            <span class="skill-tag">MyBatis/Plus</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Redis</span>
+                            <span class="skill-tag">REST API</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>AI与其他</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">LangChain</span>
+                            <span class="skill-tag">RAG知识库</span>
+                            <span class="skill-tag">OpenHarmony</span>
+                            <span class="skill-tag">Git/GitHub</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Mock(json-server)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">项目经历</div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4>智能知识库问答助手（AI + 全栈）</h4>
+                        <div class="project-tech">
+                            <span class="tech-tag">LangChain</span>
+                            <span class="tech-tag">Koa2</span>
+                            <span class="tech-tag">Vue3</span>
+                            <span class="tech-tag">G6/Three.js</span>
+                        </div>
+                    </div>
+                    <div class="project-date">2024.09 - 至今</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>基于LangChain搭建RAG知识库，支持文档上传、切片、向量检索，集成大模型实现问答</li>
+                            <li>后端Koa2提供API，Redis缓存高频问答；前端Vue3实现对话界面</li>
+                            <li>可视化亮点：使用G6绘制知识图谱，Three.js构建3D节点关系图</li>
+                            <li>使用json-server模拟早期API原型，加速前后端联调</li>
+                        </ul>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/shijingrong" target="_blank">GitHub源码</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4>智慧校园数据大屏系统（全栈+数据可视化）</h4>
+                        <div class="project-tech">
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">Vue3</span>
+                            <span class="tech-tag">ECharts/DataV</span>
+                            <span class="tech-tag">G6/D3.js</span>
+                        </div>
+                    </div>
+                    <div class="project-date">2024.07 - 2024.10</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>后端Spring Boot + MyBatis-Plus开发数据API，Redis缓存热点数据</li>
+                            <li>搭建数据大屏，集成多种可视化库：ECharts（实时人流量折线图）、DataV（边框/数字翻牌器）、G6（设备拓扑图）、D3.js（自定义关系网络图）</li>
+                            <li>使用MySQL Workbench进行数据库设计；json-server模拟设备数据源</li>
+                        </ul>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/shijingrong" target="_blank">GitHub源码</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4>个人健康管理平台（前端项目）</h4>
+                        <div class="project-tech">
+                            <span class="tech-tag">Vue3</span>
+                            <span class="tech-tag">Vite5</span>
+                            <span class="tech-tag">Pinia</span>
+                            <span class="tech-tag">ElementPlus</span>
+                            <span class="tech-tag">ECharts</span>
+                        </div>
+                    </div>
+                    <div class="project-date">2024.12 - 2025.01</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>基于Vue3 + Vite5构建的健康管理平台，包含健康仪表盘、饮食记录、运动追踪、健康工具四大模块</li>
+                            <li>使用Pinia进行状态管理，配合pinia-plugin-persistedstate实现数据持久化</li>
+                            <li>集成ECharts实现数据可视化图表，展示每日健康数据统计</li>
+                            <li>实现Mock API模拟接口，支持数据导出CSV功能</li>
+                            <li>实现代码分割、路由懒加载等性能优化策略</li>
+                        </ul>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/shijingrong/health-platform" target="_blank">GitHub源码</a>
+                        <a href="https://shijingrong.github.io/health-platform" target="_blank">在线Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4>在线工具箱网站（纯前端工具站）</h4>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">PWA</span>
+                        </div>
+                    </div>
+                    <div class="project-date">2024.10 - 2024.12</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>单文件纯前端工具箱，40+实用工具，包含图片处理、开发工具、办公工具、文本工具、实用工具五大分类</li>
+                            <li>所有功能本地运行，主打隐私保护，无需后端支持</li>
+                            <li>支持深色模式、工具收藏、全局搜索、快捷键操作</li>
+                            <li>实现PWA支持，可安装到桌面离线使用</li>
+                        </ul>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/shijingrong/toolbox" target="_blank">GitHub源码</a>
+                        <a href="https://shijingrong.github.io/toolbox" target="_blank">在线Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4>京东电商网站仿制+小程序版（前端+小程序）</h4>
+                        <div class="project-tech">
+                            <span class="tech-tag">Vue3</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Uniapp</span>
+                            <span class="tech-tag">Nuxt</span>
+                        </div>
+                    </div>
+                    <div class="project-date">2024.02 - 2024.04</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>仿制京东PC/移动端网页，使用Uniapp跨端开发微信小程序，复用核心代码</li>
+                            <li>数据可视化：Canvas绘制商品热度雷达图，SVG实现优惠券进度条动画</li>
+                            <li>使用json-server搭建mock API，独立完成前后端数据模拟</li>
+                        </ul>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/shijingrong" target="_blank">GitHub源码</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h4>OpenHarmony智能备忘录（鸿蒙+ArkTS）</h4>
+                        <div class="project-tech">
+                            <span class="tech-tag">OpenHarmony</span>
+                            <span class="tech-tag">ArkTS</span>
+                            <span class="tech-tag">Canvas</span>
+                        </div>
+                    </div>
+                    <div class="project-date">2024.03 - 2024.06</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>采用ArkTS声明式开发范式构建鸿蒙原生应用，实现备忘录增删改查、分类标签及定时提醒</li>
+                            <li>集成Canvas手写涂鸦，用户可为笔记添加手绘示意图</li>
+                            <li>获得课程优秀设计奖，展示了鸿蒙开发与图形绘制能力</li>
+                        </ul>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/shijingrong" target="_blank">GitHub源码</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">其他实践与成果</div>
+                <ul class="experience-list">
+                    <li>班级学习委员：组织编程小组，班级专业通过率提升至98%</li>
+                    <li>SOVO大学生创业中心成员：参与项目孵化，组织AI编程讲座</li>
+                    <li>个人开源：GitHub上维护"AI-tools"仓库，收录LangChain代码片段、json-server配置模板及MCP示例</li>
+                    <li>持续学习：每周跟进AI工程化/前端可视化动态，关注数据可视化最佳实践</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">自我评价</div>
+                <div class="self-eval">
+                    <p>大连东软信息学院科班出身，具备扎实的全栈开发能力与强烈的技术热情。前端方面熟练使用Vue/React/Uniapp，擅长数据大屏及数据可视化（ECharts/DataV/G6/D3/Three.js/Mermaid/SVG/Canvas）的集成应用。AI方向能基于LangChain快速搭建知识库，并利用CodeBuddy等AI工具提升开发效率。后端掌握Spring Boot + MyBatis + Redis，熟悉Koa2及Mock方案（json-server）。对新事物接受能力极强，乐于探索前沿技术并落地。善于团队协作与错误调试，致力于成为懂业务、能落地的全栈+AI工程师。</p>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="footer-links">
+                    <a href="https://github.com/shijingrong" target="_blank">GitHub</a>
+                    <a href="https://gitee.com/shijingrong" target="_blank">Gitee</a>
+                </div>
+                <p>&copy; 2025 时菁嵘 个人简历</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
